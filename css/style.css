@@ -1,0 +1,404 @@
+/* ===== 1. VARIABLES: light theme, then the dark theme ===== */
+:root {
+    --navy: #0f172a;
+    --blue: #1e3a8a;
+    --accent: #1f7a4d;
+    --bg: #f7f9fb;
+    --card: #ffffff;
+    --text: #334155;
+    --heading: #0f172a;
+    --border: #dfe5ec;
+    --shadow: #d5dbe3;
+    --bar: #0f172a;
+    --error: #b91c1c;
+    --success: #15803d;
+    --radius: 12px;
+    --space: 16px;
+    --font_title: Georgia, "Times New Roman", serif;
+}
+
+/* The JavaScript adds the class "dark" to the body: these values replace the ones above */
+.dark {
+    --bg: #0b1120;
+    --card: #152033;
+    --text: #cbd5e1;
+    --heading: #f8fafc;
+    --border: #263449;
+    --shadow: #05080f;
+    --bar: #070c18;
+    --error: #fca5a5;
+    --success: #86efac;
+}
+
+/* ===== 2. BASE ===== */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font_title);
+    color: var(--heading);
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 24px;
+}
+
+/* Short green bar under the page title */
+h1::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 5px;
+    margin-top: 12px;
+    background-color: var(--accent);
+    border-radius: 3px;
+}
+
+h2 {
+    padding-left: 12px;
+    border-left: 6px solid var(--accent);
+}
+
+/* ===== 3. HEADER AND MENU (flexbox) ===== */
+header {
+    display: flex;
+    gap: var(--space);
+    padding: var(--space) 32px;
+    background-color: var(--bar);
+    border-bottom: 4px solid var(--accent);
+}
+
+/* flex: 1 lets the logo take all the free space, which pushes the menu to the right */
+.logo {
+    flex: 1;
+    font-family: var(--font_title);
+    font-size: 24px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+nav a {
+    display: block;
+    padding: 8px 14px;
+    color: #e2e8f0;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+nav a:hover,
+nav a:focus {
+    color: #ffffff;
+    background-color: var(--accent);
+}
+
+/* Theme button in the menu: outlined and smaller than the other buttons */
+nav button {
+    padding: 8px 14px;
+    font-weight: normal;
+    color: #e2e8f0;
+    background-color: transparent;
+    border: 1px solid #64748b;
+}
+
+nav button:hover {
+    color: #ffffff;
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ===== 4. MAIN CONTENT AND CARDS ===== */
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px var(--space);
+}
+
+main a {
+    color: var(--heading);
+    font-weight: bold;
+}
+
+main a:hover {
+    color: var(--accent);
+}
+
+/* Each section is a white card with a green top edge */
+section {
+    padding: 28px;
+    margin-bottom: 24px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+/* Makes the card wrap around the floated photo */
+section::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* ===== 5. HOME BANNER (flexbox) ===== */
+.hero {
+    display: flex;
+    gap: 40px;
+    padding: 48px;
+    background-color: var(--navy);
+    border: none;
+}
+
+/* Cancels the clearfix, which would count as an extra flex item here */
+.hero::after {
+    display: none;
+}
+
+.hero_text {
+    flex: 1;
+}
+
+.hero h1 {
+    margin-top: 0;
+    font-size: 48px;
+    color: #ffffff;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #e2e8f0;
+}
+
+/* Large round photo with a solid green shadow */
+.hero_photo {
+    float: none;
+    width: 260px;
+    height: 260px;
+    margin: 0;
+    border: 6px solid #ffffff;
+    box-shadow: 10px 10px 0 var(--accent);
+}
+
+/* ===== 6. BUTTONS ===== */
+.buttons {
+    margin-top: 28px;
+}
+
+.button,
+button {
+    display: inline-block;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: var(--accent);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* inline-block buttons sit side by side and go to the next line when there is no room */
+.button {
+    margin: 0 10px 10px 0;
+}
+
+.button:hover,
+button:hover {
+    color: var(--navy);
+    background-color: #ffffff;
+}
+
+/* Outlined buttons on the banner */
+.button_outline {
+    color: #ffffff;
+    background-color: transparent;
+    border: 2px solid #ffffff;
+}
+
+/* ===== 7. ABOUT PAGE: photo and education ===== */
+/* Round photo: same width and height, cropped to fill the circle */
+section img {
+    float: right;
+    width: 200px;
+    height: 200px;
+    margin: 0 0 var(--space) 24px;
+    object-fit: cover;
+    border: 4px solid var(--accent);
+    border-radius: 50%;
+}
+
+article {
+    margin: 20px 0;
+    padding-left: 16px;
+    border-left: 5px solid var(--accent);
+}
+
+article h3 {
+    margin: 0 0 4px 0;
+}
+
+article p {
+    margin: 4px 0;
+}
+
+/* ===== 8. SKILLS ===== */
+/* Three cards side by side (grid) */
+.skills_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.skills_grid section {
+    margin-bottom: 0;
+}
+
+.skills_grid section:hover {
+    box-shadow: 0 8px 16px var(--shadow);
+}
+
+/* Skills as green pills */
+.tags {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.tags li {
+    display: inline-block;
+    margin: 0 6px 8px 0;
+    padding: 8px 16px;
+    color: #ffffff;
+    background-color: var(--accent);
+    border-radius: 20px;
+}
+
+.tags li:hover {
+    background-color: var(--blue);
+}
+
+/* ===== 9. CONTACT FORM (grid) ===== */
+form p {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 12px;
+    margin: 0 0 var(--space) 0;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus {
+    outline: 3px solid var(--accent);
+}
+
+/* Messages written by JavaScript under the form */
+#form_status {
+    font-weight: bold;
+}
+
+.error {
+    color: var(--error);
+}
+
+.success {
+    color: var(--success);
+}
+
+/* ===== 10. FOOTER ===== */
+footer {
+    margin-top: 40px;
+    padding: 24px;
+    text-align: center;
+    color: #cbd5e1;
+    background-color: var(--bar);
+    border-top: 4px solid var(--accent);
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ===== 11. SMALL SCREENS (phones) ===== */
+@media (max-width: 800px) {
+    .skills_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Header and menu stack in one column */
+    header {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    /* Banner: text on top, photo below and centered */
+    .hero {
+        flex-direction: column;
+        padding: 32px 24px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero_photo {
+        width: 200px;
+        height: 200px;
+        margin: 24px auto 0 auto;
+    }
+
+    form p {
+        grid-template-columns: 1fr;
+    }
+
+    /* About photo: no more float, centered above the text */
+    section img {
+        float: none;
+        display: block;
+        margin: 0 auto var(--space) auto;
+    }
+}
+/* ===== 12. BUTTON ON A WHITE CARD ===== */
+.button_card:hover {
+    color: #ffffff;
+    background-color: var(--blue);
+}

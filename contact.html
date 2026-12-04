@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- pour le view du telephone -->
+    <title>Contact | Adam Gobran Gorgy</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Adam Gobran Gorgy</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="skills.html">Compétences</a></li>
+                <li><a href="projects.html">Projets</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button id="theme_button" type="button">Mode sombre</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Contact</h1>
+
+        <section>
+            <h2>Par email</h2>
+            <p><a href="mailto:adamhanygobran@gmail.com">adamhanygobran@gmail.com</a></p>
+        </section>
+
+        <!-- il ne marche pas -->
+        <section>
+            <h2>Formulaire de contact</h2>
+            <p>Formulaire de démonstration : pour me contacter, utilisez l'adresse email ci dessus.</p>
+            <form id="contact_form" action="contact.html" method="get">
+                <p>
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom">
+                </p>
+                <p>
+                    <label for="email">Adresse email</label>
+                    <input type="email" id="email" name="email">
+                </p>
+                <p>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" cols="40"></textarea>
+                </p>
+                <button type="submit">Envoyer</button>
+            </form>
+            <p id="form_status"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Portfolio de Adam Gobran Gorgy</p>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>
