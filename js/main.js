@@ -1,7 +1,5 @@
-// ===== 1. Theme toggle: light or dark =====
 const themeButton = document.getElementById("theme_button");
 
-// Switches the "dark" class on the body and updates the button text
 function toggleTheme() {
     document.body.classList.toggle("dark");
 
@@ -14,12 +12,11 @@ function toggleTheme() {
     }
 }
 
-// The button may be missing on a page, so we check first
+
 if (themeButton !== null) {
     // Runs the function each time the button is clicked
     themeButton.addEventListener("click", toggleTheme);
 
-    // OPTIONAL: when a page opens, apply the saved choice
     if (localStorage.getItem("theme") === "dark") {
         document.body.classList.add("dark");
         themeButton.textContent = "Mode clair";
@@ -27,14 +24,12 @@ if (themeButton !== null) {
 }
 
 
-// ===== 2. Contact form check =====
+
 const contactForm = document.getElementById("contact_form");
 
 function checkForm(event) {
-    // Stops the browser from reloading the page when the form is sent
     event.preventDefault();
 
-    // Reads the three fields; trim() removes spaces at the start and end
     const name = document.getElementById("nom").value.trim();
     const email = document.getElementById("email").value.trim();
     const message = document.getElementById("message").value.trim();
@@ -55,7 +50,6 @@ function checkForm(event) {
     }
 }
 
-// This form exists only on the contact page, so we check first
 if (contactForm !== null) {
     contactForm.addEventListener("submit", checkForm);
 }
