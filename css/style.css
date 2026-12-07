@@ -437,16 +437,6 @@ footer p {
     color: #6ee7b7;
 }
 
-/* 16. Cartes "En bref" de l'accueil */
-.info_card {
-    text-align: center;
-}
-
-.info_card h2 {
-    padding-left: 0;
-    border-left: none;
-    font-size: 20px;
-}
 
 /* 17. Autres styles de pastilles */
 .tags_outline li {
@@ -468,4 +458,10 @@ footer p {
     .two_columns {
         grid-template-columns: 1fr;
     }
+}
+/* 19. Image de fond de l'accueil */
+.home {
+    background-image: url("../images/backgroundimaged.png");
+    background-size: cover;
+    background-position: center;
 }
