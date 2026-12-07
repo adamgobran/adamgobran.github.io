@@ -402,3 +402,17 @@ footer p {
     color: #ffffff;
     background-color: var(--blue);
 }
+/* 13. Logos des compétences */
+.tags img {
+    display: inline-block;
+    float: none;
+    width: 22px;
+    height: 22px;
+    margin: 0 6px 0 0;
+    padding: 2px;
+    vertical-align: middle;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    object-fit: contain;
+}
