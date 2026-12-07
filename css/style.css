@@ -1,4 +1,4 @@
-/* ===== 1. VARIABLES: light theme, then the dark theme ===== */
+/* 1. Variables (couleurs, tailles) */
 :root {
     --navy: #0f172a;
     --blue: #1e3a8a;
@@ -17,7 +17,7 @@
     --font_title: Georgia, "Times New Roman", serif;
 }
 
-/* The JavaScript adds the class "dark" to the body: these values replace the ones above */
+/* Mode sombre */
 .dark {
     --bg: #0b1120;
     --card: #152033;
@@ -30,7 +30,7 @@
     --success: #86efac;
 }
 
-/* ===== 2. BASE ===== */
+/* 2. Base */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
@@ -52,7 +52,7 @@ h1 {
     margin-bottom: 24px;
 }
 
-/* Short green bar under the page title */
+/* Barre verte sous le titre */
 h1::after {
     content: "";
     display: block;
@@ -68,7 +68,7 @@ h2 {
     border-left: 6px solid var(--accent);
 }
 
-/* ===== 3. HEADER AND MENU (flexbox) ===== */
+/* 3. Header et menu */
 header {
     display: flex;
     gap: var(--space);
@@ -77,7 +77,7 @@ header {
     border-bottom: 4px solid var(--accent);
 }
 
-/* flex: 1 lets the logo take all the free space, which pushes the menu to the right */
+/* Le logo prend la place, le menu va à droite */
 .logo {
     flex: 1;
     font-family: var(--font_title);
@@ -108,7 +108,7 @@ nav a:focus {
     background-color: var(--accent);
 }
 
-/* Theme button in the menu: outlined and smaller than the other buttons */
+/* Bouton mode sombre */
 nav button {
     padding: 8px 14px;
     font-weight: normal;
@@ -123,7 +123,7 @@ nav button:hover {
     border-color: var(--accent);
 }
 
-/* ===== 4. MAIN CONTENT AND CARDS ===== */
+/* 4. Contenu et cartes */
 main {
     max-width: 960px;
     margin: 0 auto;
@@ -139,7 +139,7 @@ main a:hover {
     color: var(--accent);
 }
 
-/* Each section is a white card with a green top edge */
+/* Les sections en cartes */
 section {
     padding: 28px;
     margin-bottom: 24px;
@@ -150,14 +150,14 @@ section {
     box-shadow: 0 4px 10px var(--shadow);
 }
 
-/* Makes the card wrap around the floated photo */
+/* La carte entoure la photo */
 section::after {
     content: "";
     display: block;
     clear: both;
 }
 
-/* ===== 5. HOME BANNER (flexbox) ===== */
+/* 5. Bannière d'accueil */
 .hero {
     display: flex;
     gap: 40px;
@@ -166,7 +166,7 @@ section::after {
     border: none;
 }
 
-/* Cancels the clearfix, which would count as an extra flex item here */
+/* Pas besoin ici */
 .hero::after {
     display: none;
 }
@@ -186,7 +186,7 @@ section::after {
     color: #e2e8f0;
 }
 
-/* Large round photo with a solid green shadow */
+/* Photo ronde de l'accueil */
 .hero_photo {
     float: none;
     width: 260px;
@@ -196,7 +196,7 @@ section::after {
     box-shadow: 10px 10px 0 var(--accent);
 }
 
-/* ===== 6. BUTTONS ===== */
+/* 6. Boutons */
 .buttons {
     margin-top: 28px;
 }
@@ -216,7 +216,7 @@ button {
     cursor: pointer;
 }
 
-/* inline-block buttons sit side by side and go to the next line when there is no room */
+/* Espace entre les boutons */
 .button {
     margin: 0 10px 10px 0;
 }
@@ -227,15 +227,15 @@ button:hover {
     background-color: #ffffff;
 }
 
-/* Outlined buttons on the banner */
+/* Boutons avec contour */
 .button_outline {
     color: #ffffff;
     background-color: transparent;
     border: 2px solid #ffffff;
 }
 
-/* ===== 7. ABOUT PAGE: photo and education ===== */
-/* Round photo: same width and height, cropped to fill the circle */
+/* 7. Page à propos */
+/* Photo ronde */
 section img {
     float: right;
     width: 200px;
@@ -260,8 +260,8 @@ article p {
     margin: 4px 0;
 }
 
-/* ===== 8. SKILLS ===== */
-/* Three cards side by side (grid) */
+/* 8. Compétences */
+/* 3 colonnes */
 .skills_grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -276,7 +276,7 @@ article p {
     box-shadow: 0 8px 16px var(--shadow);
 }
 
-/* Skills as green pills */
+/* Compétences en pastilles */
 .tags {
     margin: 0;
     padding: 0;
@@ -296,7 +296,7 @@ article p {
     background-color: var(--blue);
 }
 
-/* ===== 9. CONTACT FORM (grid) ===== */
+/* 9. Formulaire */
 form p {
     display: grid;
     grid-template-columns: 160px 1fr;
@@ -322,7 +322,7 @@ textarea:focus {
     outline: 3px solid var(--accent);
 }
 
-/* Messages written by JavaScript under the form */
+/* Messages du JS */
 #form_status {
     font-weight: bold;
 }
@@ -335,7 +335,7 @@ textarea:focus {
     color: var(--success);
 }
 
-/* ===== 10. FOOTER ===== */
+/* 10. Footer */
 footer {
     margin-top: 40px;
     padding: 24px;
@@ -349,7 +349,7 @@ footer p {
     margin: 0;
 }
 
-/* ===== 11. SMALL SCREENS (phones) ===== */
+/* 11. Téléphone */
 @media (max-width: 800px) {
     .skills_grid {
         grid-template-columns: 1fr;
@@ -357,7 +357,7 @@ footer p {
 }
 
 @media (max-width: 600px) {
-    /* Header and menu stack in one column */
+    /* Menu en colonne */
     header {
         flex-direction: column;
     }
@@ -370,7 +370,7 @@ footer p {
         font-size: 32px;
     }
 
-    /* Banner: text on top, photo below and centered */
+    /* Photo sous le texte */
     .hero {
         flex-direction: column;
         padding: 32px 24px;
@@ -390,14 +390,14 @@ footer p {
         grid-template-columns: 1fr;
     }
 
-    /* About photo: no more float, centered above the text */
+    /* Photo centrée */
     section img {
         float: none;
         display: block;
         margin: 0 auto var(--space) auto;
     }
 }
-/* ===== 12. BUTTON ON A WHITE CARD ===== */
+/* 12. Bouton GitHub */
 .button_card:hover {
     color: #ffffff;
     background-color: var(--blue);
