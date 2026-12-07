@@ -416,3 +416,13 @@ footer p {
     border-radius: 50%;
     object-fit: contain;
 }
+/* 14. Photos des projets */
+.project_image {
+    display: block;
+    float: none;
+    width: 100%;
+    height: auto;
+    margin: 0 0 var(--space) 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
