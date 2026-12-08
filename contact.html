@@ -2,11 +2,10 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- pour le view du telephone -->
     <title>Contact | Adam Gobran Gorgy</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="page">
     <header>
         <a href="index.html" class="logo">Adam Gobran Gorgy</a>
         <nav>
@@ -16,17 +15,17 @@
                 <li><a href="skills.html">Compétences</a></li>
                 <li><a href="projects.html">Projets</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><button id="theme_button" type="button">Mode sombre</button></li>
+                <li><button id="theme_button">Mode sombre</button></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <h1>Contact</h1>
+        <h1 class="titre_page">Contact</h1>
 
         <section>
             <h2>Par email</h2>
-            <p><a href="mailto:adamhanygobran@gmail.com">adamhanygobran@gmail.com</a></p>
+            <p><a href="mailto:adamhanygobran@gmail.com" class="lien">adamhanygobran@gmail.com</a></p>
         </section>
 
         <section>
@@ -47,6 +46,7 @@
                 </p>
                 <button type="submit">Envoyer</button>
             </form>
+            <!-- Le JavaScript écrit ici le message de vérification -->
             <p id="form_status"></p>
         </section>
     </main>
@@ -54,6 +54,9 @@
     <footer>
         <p>Portfolio de Adam Gobran Gorgy</p>
     </footer>
-    <script src="js/main.js"></script>
+
+    <!-- theme.js sur toutes les pages, formulaire.js seulement ici car le formulaire n'existe que sur cette page -->
+    <script src="js/theme.js"></script>
+    <script src="js/formulaire.js"></script>
 </body>
 </html>
