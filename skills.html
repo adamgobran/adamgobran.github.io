@@ -2,11 +2,10 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- pour le view du telephone -->
     <title>Compétences | Adam Gobran Gorgy</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="page">
     <header>
         <a href="index.html" class="logo">Adam Gobran Gorgy</a>
         <nav>
@@ -16,13 +15,13 @@
                 <li><a href="skills.html">Compétences</a></li>
                 <li><a href="projects.html">Projets</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><button id="theme_button" type="button">Mode sombre</button></li>
+                <li><button id="theme_button">Mode sombre</button></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <h1>Compétences</h1>
+        <h1 class="titre_page">Compétences</h1>
 
         <section>
             <h2>Compétences techniques</h2>
@@ -38,11 +37,12 @@
             </ul>
         </section>
 
-        <!-- Deux cartes côte à côte -->
-        <div class="skills_grid two_columns">
+        <!-- Deux cartes côte à côte (CSS Grid, Cours 5) -->
+        <div class="skills_grid">
             <section>
                 <h2>Compétences clés</h2>
-                <ul class="tags tags_outline">
+                <!-- Une classe pour le style commun, un id pour le style propre à cette liste -->
+                <ul class="tags" id="competences_cles">
                     <li>Analyse business</li>
                     <li>Résolution de problèmes</li>
                     <li>Analyse stratégique</li>
@@ -54,7 +54,7 @@
 
             <section>
                 <h2>Langues</h2>
-                <ul class="tags tags_blue">
+                <ul class="tags" id="langues">
                     <li>Arabe (langue maternelle)</li>
                     <li>Français (courant)</li>
                     <li>Anglais (courant)</li>
@@ -67,6 +67,7 @@
     <footer>
         <p>Portfolio de Adam Gobran Gorgy</p>
     </footer>
-    <script src="js/main.js"></script>
+
+    <script src="js/theme.js"></script>
 </body>
 </html>
