@@ -3,12 +3,12 @@
     --navy: #0f172a;
     --blue: #1e3a8a;
     --accent: #1f7a4d;
-    --bg: #f7f9fb;
+    --bg: #e9edf2;
     --card: #ffffff;
     --text: #334155;
     --heading: #0f172a;
-    --border: #dfe5ec;
-    --shadow: #d5dbe3;
+    --border: #d5dce5;
+    --shadow: #c9d1dc;
     --bar: #0f172a;
     --error: #b91c1c;
     --success: #15803d;
@@ -425,4 +425,43 @@ footer p {
     margin: 0 0 var(--space) 0;
     border: 1px solid var(--border);
     border-radius: 8px;
+}
+
+/* 15. Petit texte au dessus du nom */
+.hero_label {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #6ee7b7;
+}
+
+
+/* 17. Autres styles de pastilles */
+.tags_outline li {
+    color: var(--heading);
+    background-color: transparent;
+    border: 2px solid var(--accent);
+}
+
+.tags_blue li {
+    background-color: var(--blue);
+}
+
+/* 18. Deux colonnes (page compétences) */
+.two_columns {
+    grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 800px) {
+    .two_columns {
+        grid-template-columns: 1fr;
+    }
+}
+/* 19. Image de fond de l'accueil */
+.home {
+    background-image: url("../images/backgroundimaged.png");
+    background-size: cover;
+    background-position: center;
 }
