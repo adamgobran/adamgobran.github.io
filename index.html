@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adam Gobran Gorgy | Portfolio</title>
+    <!-- CSS externe (Cours 4) -->
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="home">
+<body id="page" class="home">
     <header>
         <a href="index.html" class="logo">Adam Gobran Gorgy</a>
         <nav>
@@ -16,32 +16,34 @@
                 <li><a href="skills.html">Compétences</a></li>
                 <li><a href="projects.html">Projets</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><button id="theme_button" type="button">Mode sombre</button></li>
+                <li><button id="theme_button">Mode sombre</button></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section class="hero">
+        <!-- Bannière d'accueil : div car c'est un bloc de mise en page (Cours 3) -->
+        <div class="hero">
             <div class="hero_text">
-                <p class="hero_label">Bonjour, je suis</p>
+                <p class="hero_label">BONJOUR, JE SUIS</p>
                 <h1>Adam Gobran Gorgy</h1>
                 <p>Étudiant en L2 MIASHS à l'Université Paris 1 Panthéon-Sorbonne, en parallèle d'un Diplôme Universitaire en Intelligence Artificielle.</p>
                 <p>Intéressé par l'analyse business, l'analyse de données et la transformation digitale par l'IA, avec l'objectif d'évoluer vers le conseil en stratégie et en IA.</p>
                 <div class="buttons">
                     <a href="cv/cv_adam_gorgy.pdf" download class="button">Télécharger mon CV</a>
-                    <a href="https://www.linkedin.com/in/adam-gobran-b7090a3a4" target="_blank" rel="noopener" class="button button_outline">Mon profil LinkedIn</a>
-                    <a href="contact.html" class="button button_outline">Me contacter</a>
+                    <a href="https://www.linkedin.com/in/adam-gobran-b7090a3a4" target="_blank" class="button_outline">Mon profil LinkedIn</a>
+                    <a href="contact.html" class="button_outline">Me contacter</a>
                 </div>
             </div>
             <img src="images/photo_adam.jpg" alt="Portrait de Adam Gobran Gorgy" class="hero_photo" width="260">
-        </section>
+        </div>
     </main>
 
     <footer>
         <p>Portfolio de Adam Gobran Gorgy</p>
     </footer>
 
-    <script src="js/main.js"></script>
+    <!-- JavaScript externe (Cours 6), placé à la fin du body pour que les éléments existent déjà -->
+    <script src="js/theme.js"></script>
 </body>
 </html>
