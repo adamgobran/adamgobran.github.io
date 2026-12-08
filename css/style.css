@@ -462,6 +462,16 @@ footer p {
 /* 19. Image de fond de l'accueil */
 .home {
     background-image: url("../images/backgroundimaged.png");
-    background-size: cover;
-    background-position: center;
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-color: var(--navy);
+}
+
+/* Sur téléphone : l'image remplit tout */
+@media (max-width: 600px) {
+    .home {
+        background-size: cover;
+        background-position: center;
+    }
 }
