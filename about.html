@@ -2,11 +2,10 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- pour le view du telephone -->
     <title>À propos | Adam Gobran Gorgy</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body> 
+<body id="page">
     <header>
         <a href="index.html" class="logo">Adam Gobran Gorgy</a>
         <nav>
@@ -16,28 +15,27 @@
                 <li><a href="skills.html">Compétences</a></li>
                 <li><a href="projects.html">Projets</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><button id="theme_button" type="button">Mode sombre</button></li>
+                <li><button id="theme_button">Mode sombre</button></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <h1>À propos de moi</h1>
+        <h1 class="titre_page">À propos de moi</h1>
 
-        <section>
-            <img src="images/photo_adam.jpg" alt="Portrait de Adam Gobran Gorgy" width="200">
+        <!-- La classe avec_photo permet à la carte d'entourer la photo flottante -->
+        <section class="avec_photo">
+            <img src="images/photo_adam.jpg" alt="Portrait de Adam Gobran Gorgy" class="photo_ronde" width="200">
             <h2>Motivations et objectif</h2>
             <p>Je m'intéresse à l'analyse business, à l'analyse de données et à la transformation digitale par l'IA.</p>
             <p>Mon objectif est d'évoluer vers le conseil en stratégie et en IA.</p>
         </section>
-
 
         <section>
             <h2>Personnalité et Centres d'intérêt</h2>
             <p>Côté sport, je pratique le tennis. Côté carrière, je suis intéressé par le conseil en intelligence artificielle (IA).</p>
         </section>
 
-    
         <section>
             <h2>Engagements</h2>
             <ul>
@@ -47,7 +45,6 @@
             </ul>
         </section>
 
-        
         <section>
             <h2>Formation</h2>
             <article>
@@ -71,6 +68,7 @@
     <footer>
         <p>Portfolio de Adam Gobran Gorgy</p>
     </footer>
-    <script src="js/main.js"></script>
+
+    <script src="js/theme.js"></script>
 </body>
 </html>
