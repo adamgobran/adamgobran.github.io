@@ -1,50 +1,28 @@
-/* 1. Variables (couleurs, tailles) */
-:root {
-    --navy: #0f172a;
-    --blue: #1e3a8a;
-    --accent: #1f7a4d;
-    --bg: #e9edf2;
-    --card: #ffffff;
-    --text: #334155;
-    --heading: #0f172a;
-    --border: #d5dce5;
-    --shadow: #c9d1dc;
-    --bar: #0f172a;
-    --error: #b91c1c;
-    --success: #15803d;
-    --radius: 12px;
-    --space: 16px;
-    --font_title: Georgia, "Times New Roman", serif;
-}
+/* Feuille de style du portfolio de Adam Gobran Gorgy
+   Seulement des notions vues en cours (Cours 4 et Cours 5) */
 
-/* Mode sombre */
-.dark {
-    --bg: #0b1120;
-    --card: #152033;
-    --text: #cbd5e1;
-    --heading: #f8fafc;
-    --border: #263449;
-    --shadow: #05080f;
-    --bar: #070c18;
-    --error: #fca5a5;
-    --success: #86efac;
-}
+/* Palette utilisée :
+   #0f172a bleu nuit (titres, barres)   #1f7a4d vert (accent)
+   #1e3a8a bleu                         #e9edf2 fond gris
+   #334155 texte                        #d5dce5 bordures
+   #c9d1dc ombre */
 
-/* 2. Base */
+
+/* 1. BASE */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 17px;
-    line-height: 1.7;
-    color: var(--text);
-    background-color: var(--bg);
+    color: #334155;
+    background-color: #e9edf2;
 }
 
+/* Liste de sélecteurs séparés par des virgules */
 h1,
 h2,
 h3 {
-    font-family: var(--font_title);
-    color: var(--heading);
+    font-family: Georgia, "Times New Roman", serif;
+    color: #0f172a;
 }
 
 h1 {
@@ -52,35 +30,36 @@ h1 {
     margin-bottom: 24px;
 }
 
-/* Barre verte sous le titre */
+/* Pseudo élément ::after : barre verte sous chaque titre h1 (Cours 5) */
 h1::after {
     content: "";
     display: block;
     width: 70px;
     height: 5px;
     margin-top: 12px;
-    background-color: var(--accent);
+    background-color: #1f7a4d;
     border-radius: 3px;
 }
 
 h2 {
     padding-left: 12px;
-    border-left: 6px solid var(--accent);
+    border-left: 6px solid #1f7a4d;
 }
 
-/* 3. Header et menu */
+
+/* 2. EN TÊTE ET MENU (Flexbox, Cours 5) */
 header {
     display: flex;
-    gap: var(--space);
-    padding: var(--space) 32px;
-    background-color: var(--bar);
-    border-bottom: 4px solid var(--accent);
+    gap: 16px;
+    padding: 16px 32px;
+    background-color: #0f172a;
+    border-bottom: 4px solid #1f7a4d;
 }
 
-/* Le logo prend la place, le menu va à droite */
+/* flex: 1 : le logo prend toute la place libre, le menu est poussé à droite */
 .logo {
     flex: 1;
-    font-family: var(--font_title);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 24px;
     color: #ffffff;
     text-decoration: none;
@@ -102,73 +81,77 @@ nav a {
     border-radius: 20px;
 }
 
+/* Pseudo classes :hover et :focus (Cours 5) */
 nav a:hover,
 nav a:focus {
     color: #ffffff;
-    background-color: var(--accent);
+    background-color: #1f7a4d;
 }
 
 /* Bouton mode sombre */
 nav button {
     padding: 8px 14px;
-    font-weight: normal;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
     color: #e2e8f0;
-    background-color: transparent;
+    background-color: #0f172a;
     border: 1px solid #64748b;
+    border-radius: 30px;
 }
 
 nav button:hover {
     color: #ffffff;
-    background-color: var(--accent);
-    border-color: var(--accent);
+    background-color: #1f7a4d;
+    border-color: #1f7a4d;
 }
 
-/* 4. Contenu et cartes */
+
+/* 3. CONTENU ET CARTES */
+/* Largeur fixe, centrée avec margin auto (Cours 5) */
 main {
-    max-width: 960px;
+    width: 900px;
     margin: 0 auto;
-    padding: 32px var(--space);
+    padding: 32px 16px;
 }
 
-main a {
-    color: var(--heading);
+/* Liens dans le texte (classe ajoutée dans le HTML) */
+.lien {
+    color: #0f172a;
     font-weight: bold;
 }
 
-main a:hover {
-    color: var(--accent);
+.lien:hover {
+    color: #1f7a4d;
 }
 
-/* Les sections en cartes */
+/* Chaque section est une carte blanche */
 section {
     padding: 28px;
     margin-bottom: 24px;
-    background-color: var(--card);
-    border: 1px solid var(--border);
-    border-top: 5px solid var(--accent);
-    border-radius: var(--radius);
-    box-shadow: 0 4px 10px var(--shadow);
+    background-color: #ffffff;
+    border: 1px solid #d5dce5;
+    border-top: 5px solid #1f7a4d;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px #c9d1dc;
 }
 
-/* La carte entoure la photo */
-section::after {
+/* La carte entoure la photo flottante : ::after + clear (Cours 5) */
+.avec_photo::after {
     content: "";
     display: block;
     clear: both;
 }
 
-/* 5. Bannière d'accueil */
+
+/* 4. BANNIÈRE D'ACCUEIL */
 .hero {
     display: flex;
     gap: 40px;
     padding: 48px;
-    background-color: var(--navy);
-    border: none;
-}
-
-/* Pas besoin ici */
-.hero::after {
-    display: none;
+    margin-bottom: 24px;
+    background-color: #0f172a;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px #c9d1dc;
 }
 
 .hero_text {
@@ -186,70 +169,92 @@ section::after {
     color: #e2e8f0;
 }
 
-/* Photo ronde de l'accueil */
-.hero_photo {
-    float: none;
-    width: 260px;
-    height: 260px;
+/* Petit texte au dessus du nom */
+.hero_label {
     margin: 0;
-    border: 6px solid #ffffff;
-    box-shadow: 10px 10px 0 var(--accent);
+    font-weight: bold;
 }
 
-/* 6. Boutons */
+/* Photo ronde de l'accueil : border-radius 50% (Cours 5) */
+.hero_photo {
+    width: 260px;
+    height: 260px;
+    border: 6px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 10px 10px 0 #1f7a4d;
+}
+
+
+/* 5. BOUTONS */
 .buttons {
     margin-top: 28px;
 }
 
+/* Style commun à tous les boutons */
 .button,
-button {
+.button_outline,
+.button_card,
+form button {
     display: inline-block;
     padding: 14px 28px;
-    font-family: inherit;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     font-weight: bold;
     text-decoration: none;
     color: #ffffff;
-    background-color: var(--accent);
-    border: none;
     border-radius: 30px;
-    cursor: pointer;
+}
+
+/* Boutons pleins (verts) */
+.button,
+.button_card,
+form button {
+    background-color: #1f7a4d;
+    border: none;
+}
+
+/* Bouton avec contour blanc (fond de la couleur de la bannière) */
+.button_outline {
+    background-color: #0f172a;
+    border: 2px solid #ffffff;
 }
 
 /* Espace entre les boutons */
-.button {
+.button,
+.button_outline,
+.button_card {
     margin: 0 10px 10px 0;
 }
 
 .button:hover,
-button:hover {
-    color: var(--navy);
+.button_outline:hover,
+form button:hover {
+    color: #0f172a;
     background-color: #ffffff;
 }
 
-/* Boutons avec contour */
-.button_outline {
-    color: #ffffff;
-    background-color: transparent;
-    border: 2px solid #ffffff;
+/* Bouton GitHub de la page Projets */
+.button_card:hover {
+    background-color: #1e3a8a;
 }
 
-/* 7. Page à propos */
-/* Photo ronde */
-section img {
+
+/* 6. PAGE À PROPOS */
+/* Photo ronde flottante à droite : float (Cours 5) */
+.photo_ronde {
     float: right;
     width: 200px;
     height: 200px;
-    margin: 0 0 var(--space) 24px;
-    object-fit: cover;
-    border: 4px solid var(--accent);
+    margin: 0 0 16px 24px;
+    border: 4px solid #1f7a4d;
     border-radius: 50%;
 }
 
+/* Diplômes */
 article {
     margin: 20px 0;
     padding-left: 16px;
-    border-left: 5px solid var(--accent);
+    border-left: 5px solid #1f7a4d;
 }
 
 article h3 {
@@ -260,11 +265,12 @@ article p {
     margin: 4px 0;
 }
 
-/* 8. Compétences */
-/* 3 colonnes */
+
+/* 7. PAGE COMPÉTENCES */
+/* Deux colonnes de même largeur : CSS Grid (Cours 5) */
 .skills_grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 24px;
 }
 
@@ -273,10 +279,10 @@ article p {
 }
 
 .skills_grid section:hover {
-    box-shadow: 0 8px 16px var(--shadow);
+    box-shadow: 0 8px 16px #c9d1dc;
 }
 
-/* Compétences en pastilles */
+/* Compétences en pastilles : inline-block (Cours 5) */
 .tags {
     margin: 0;
     padding: 0;
@@ -288,190 +294,103 @@ article p {
     margin: 0 6px 8px 0;
     padding: 8px 16px;
     color: #ffffff;
-    background-color: var(--accent);
+    background-color: #1f7a4d;
     border-radius: 20px;
 }
 
 .tags li:hover {
-    background-color: var(--blue);
+    background-color: #1e3a8a;
 }
 
-/* 9. Formulaire */
+/* Liste "Compétences clés" : pastilles avec contour.
+   L'identifiant est plus spécifique que la classe, donc il l'emporte (cascade, Cours 4) */
+#competences_cles li {
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 2px solid #1f7a4d;
+}
+
+#competences_cles li:hover {
+    background-color: #1e3a8a;
+}
+
+/* Liste "Langues" : pastilles bleues */
+#langues li {
+    background-color: #1e3a8a;
+}
+
+/* Logos Python et Photoshop dans les pastilles */
+.tags img {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    margin: 0 6px 0 0;
+    padding: 2px;
+    background-color: #ffffff;
+    border-radius: 50%;
+}
+
+
+/* 8. PAGE PROJETS */
+.project_image {
+    display: block;
+    width: 100%;
+    margin: 0 0 16px 0;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+}
+
+
+/* 9. FORMULAIRE (CSS Grid, Cours 5) */
+/* Deux colonnes : 160px pour le label, le reste pour le champ */
 form p {
     display: grid;
     grid-template-columns: 160px 1fr;
     gap: 12px;
-    margin: 0 0 var(--space) 0;
+    margin: 0 0 16px 0;
 }
 
 input,
 textarea {
-    width: 100%;
+    width: 95%;
     padding: 10px;
-    font-family: inherit;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
-    color: var(--text);
-    background-color: var(--card);
-    border: 1px solid var(--border);
+    color: #334155;
+    background-color: #ffffff;
+    border: 1px solid #d5dce5;
     border-radius: 8px;
-    box-sizing: border-box;
 }
 
+/* Champ actif : bordure verte (:focus, Cours 5) */
 input:focus,
 textarea:focus {
-    outline: 3px solid var(--accent);
+    border: 2px solid #1f7a4d;
 }
 
-/* Messages du JS */
+/* Message écrit par le JavaScript (sélecteur d'identifiant, Cours 4) */
 #form_status {
     font-weight: bold;
 }
 
-.error {
-    color: var(--error);
-}
 
-.success {
-    color: var(--success);
-}
-
-/* 10. Footer */
+/* 10. PIED DE PAGE */
 footer {
     margin-top: 40px;
     padding: 24px;
     text-align: center;
     color: #cbd5e1;
-    background-color: var(--bar);
-    border-top: 4px solid var(--accent);
+    background-color: #0f172a;
+    border-top: 4px solid #1f7a4d;
 }
 
 footer p {
     margin: 0;
 }
 
-/* 11. Téléphone */
-@media (max-width: 800px) {
-    .skills_grid {
-        grid-template-columns: 1fr;
-    }
-}
 
-@media (max-width: 600px) {
-    /* Menu en colonne */
-    header {
-        flex-direction: column;
-    }
-
-    nav ul {
-        flex-direction: column;
-    }
-
-    h1 {
-        font-size: 32px;
-    }
-
-    /* Photo sous le texte */
-    .hero {
-        flex-direction: column;
-        padding: 32px 24px;
-    }
-
-    .hero h1 {
-        font-size: 36px;
-    }
-
-    .hero_photo {
-        width: 200px;
-        height: 200px;
-        margin: 24px auto 0 auto;
-    }
-
-    form p {
-        grid-template-columns: 1fr;
-    }
-
-    /* Photo centrée */
-    section img {
-        float: none;
-        display: block;
-        margin: 0 auto var(--space) auto;
-    }
-}
-/* 12. Bouton GitHub */
-.button_card:hover {
-    color: #ffffff;
-    background-color: var(--blue);
-}
-/* 13. Logos des compétences */
-.tags img {
-    display: inline-block;
-    float: none;
-    width: 22px;
-    height: 22px;
-    margin: 0 6px 0 0;
-    padding: 2px;
-    vertical-align: middle;
-    background-color: #ffffff;
-    border: none;
-    border-radius: 50%;
-    object-fit: contain;
-}
-/* 14. Photos des projets */
-.project_image {
-    display: block;
-    float: none;
-    width: 100%;
-    height: auto;
-    margin: 0 0 var(--space) 0;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-}
-
-/* 15. Petit texte au dessus du nom */
-.hero_label {
-    margin: 0;
-    font-size: 16px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #6ee7b7;
-}
-
-
-/* 17. Autres styles de pastilles */
-.tags_outline li {
-    color: var(--heading);
-    background-color: transparent;
-    border: 2px solid var(--accent);
-}
-
-.tags_blue li {
-    background-color: var(--blue);
-}
-
-/* 18. Deux colonnes (page compétences) */
-.two_columns {
-    grid-template-columns: 1fr 1fr;
-}
-
-@media (max-width: 800px) {
-    .two_columns {
-        grid-template-columns: 1fr;
-    }
-}
-/* 19. Image de fond de l'accueil */
+/* 11. IMAGE DE FOND DE L'ACCUEIL : background-image (Cours 4) */
 .home {
     background-image: url("../images/backgroundimaged.png");
-    background-size: 100% auto;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-color: var(--navy);
-}
-
-/* Sur téléphone : l'image remplit tout */
-@media (max-width: 600px) {
-    .home {
-        background-size: cover;
-        background-position: center;
-    }
+    background-color: #0f172a;
 }
