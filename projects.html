@@ -2,11 +2,10 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Projets | Adam Gobran Gorgy</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="page">
     <header>
         <a href="index.html" class="logo">Adam Gobran Gorgy</a>
         <nav>
@@ -16,17 +15,17 @@
                 <li><a href="skills.html">Compétences</a></li>
                 <li><a href="projects.html">Projets</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><button id="theme_button" type="button">Mode sombre</button></li>
+                <li><button id="theme_button">Mode sombre</button></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <h1>Projets</h1>
+        <h1 class="titre_page">Projets</h1>
 
         <section>
             <p>Voici les projets que j'ai réalisés jusqu'à présent. Vous pouvez les consulter sur mon GitHub.</p>
-            <p><a href="https://github.com/adamgobran" target="_blank" rel="noopener" class="button button_card">Voir mon GitHub</a></p>
+            <p><a href="https://github.com/adamgobran" target="_blank" class="button_card">Voir mon GitHub</a></p>
         </section>
 
         <!-- Projet 1 -->
@@ -35,7 +34,7 @@
             <img src="images/projet_analyste_ia.png" alt="Capture d'écran de l'analyste IA business et finance" class="project_image">
             <p>Une application d'analyse de données et de recherche financière où chaque chiffre est calculé en SQL et traçable, et où l'IA ne fait qu'expliquer des résultats vérifiés.</p>
             <p>Technologies : Python, SQL, LLM</p>
-            <p><a href="https://ai-business-finance-analyst.streamlit.app/" target="_blank" rel="noopener">Voici le website que vous pouvez utiliser</a></p>
+            <p><a href="https://ai-business-finance-analyst.streamlit.app/" target="_blank" class="lien">Voici le website que vous pouvez utiliser</a></p>
         </section>
 
         <!-- Projet 2 -->
@@ -44,7 +43,7 @@
             <img src="images/projet_mini_banque.png" alt="Capture d'écran de la mini banque étudiante" class="project_image">
             <p>Notre projet « MaBanque Étudiante » a été réalisé dans le cadre du cours de Programmation Orientée Objet de deuxième année de Licence MIASHS. Il s’agit d’une application entièrement écrite en Java, qui fonctionne dans la console.</p>
             <p>Technologie : Java</p>
-            <p><a href="https://github.com/adamgobran/MaBanque-Etudiante" target="_blank" rel="noopener">Voir le code sur GitHub</a></p>
+            <p><a href="https://github.com/adamgobran/MaBanque-Etudiante" target="_blank" class="lien">Voir le code sur GitHub</a></p>
         </section>
     </main>
 
@@ -52,6 +51,6 @@
         <p>Portfolio de Adam Gobran Gorgy</p>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/theme.js"></script>
 </body>
 </html>
