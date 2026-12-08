@@ -38,7 +38,7 @@ function checkForm(event) {
     if (name === "") {
         status.textContent = "Veuillez entrer votre nom.";
         status.className = "error";
-    } else if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+    } else if (!email.includes("@") || !email.includes(".")) {
         status.textContent = "Veuillez entrer une adresse email valide.";
         status.className = "error";
     } else if (message.length < 10) {
