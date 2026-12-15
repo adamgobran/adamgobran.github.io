@@ -1,396 +1,256 @@
-/* Feuille de style du portfolio de Adam Gobran Gorgy
-   
+/* ==========================================================================
+   style.css  -  BASE + SHARED COMPONENTS (used on every page)
+   Order: 1 Reset  2 Base  3 Ambient bg  4 Header/nav  5 Buttons  6 Cards
+          7 Tags  8 Section header  9 Footer  10 Motion helpers  11 Cursor
+          12 Reduced motion
+   Page-specific layouts live in pages.css.
+   ========================================================================== */
 
-/* Palette utilisée :
-   #0f172a bleu nuit (titres, barres)   #1f7a4d vert (accent)
-   #1e3a8a bleu                         #e9edf2 fond gris
-   #334155 texte                        #d5dce5 bordures
-   #c9d1dc ombre */
+/* 1. RESET ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+body, h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, picture, svg { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
 
-
-/* 1. BASE */
+/* 2. BASE ----------------------------------------------------------------- */
 body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 17px;
-    color: #334155;
-    background-color: #e9edf2;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+p { color: var(--text-dim); max-width: 62ch; }
+b, strong { color: var(--text); font-weight: 600; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* Lenis smooth scroll required rules */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+:focus:not(:focus-visible) { outline: none; }
+
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip-link {
+  position: fixed; top: 0.75rem; left: 0.75rem; z-index: 200;
+  padding: 0.7rem 1.1rem; border-radius: var(--r-pill);
+  background: var(--accent); color: var(--accent-ink); font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Smooth colour change when the theme is toggled */
+html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease !important;
 }
 
-/* Liste de sélecteurs séparés par des virgules */
-h1,
-h2,
-h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    color: #0f172a;
+/* 3. AMBIENT BACKGROUND (mesh gradient + grain, behind everything) --------- */
+.ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+.ambient i {
+  position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
+  will-change: transform;
+}
+.ambient i:nth-child(1) { top: -30vmax; left: -20vmax; background: radial-gradient(closest-side, var(--glow-1), transparent); animation: drift-a 26s ease-in-out infinite alternate; }
+.ambient i:nth-child(2) { bottom: -35vmax; right: -25vmax; background: radial-gradient(closest-side, var(--glow-2), transparent); animation: drift-b 32s ease-in-out infinite alternate; }
+.ambient::after {
+  content: ""; position: absolute; inset: 0; opacity: var(--grain-opacity); mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@keyframes drift-a { to { transform: translate3d(12vmax, 8vmax, 0) scale(1.1); } }
+@keyframes drift-b { to { transform: translate3d(-10vmax, -6vmax, 0) scale(1.15); } }
+
+/* 4. HEADER + NAV ---------------------------------------------------------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-header);
+  padding: clamp(0.6rem, 1.6vw, 1rem) var(--gutter);
+  transition: transform 0.5s var(--ease-out);
+}
+.site-header.is-hidden { transform: translateY(-120%); }
+.bar {
+  max-width: calc(var(--container) + 2rem); margin-inline: auto;
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  background: var(--header-bg); border: 1px solid var(--line); border-radius: var(--r-pill);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow-card);
+}
+.logo { display: inline-flex; align-items: center; gap: 0.7rem; margin-right: auto; font-family: var(--font-display); font-size: var(--step-1); letter-spacing: 0.005em; white-space: nowrap; }
+.logo-mark { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0; }
+
+.nav ul { display: flex; align-items: center; gap: 0.15rem; }
+.nav a {
+  position: relative; display: block; padding: 0.55rem 1rem; border-radius: var(--r-pill);
+  font-size: 0.95rem; font-weight: 500; color: var(--text-dim);
+  transition: color var(--dur-fast), background-color var(--dur-fast);
+}
+.nav a:hover { color: var(--text); background: var(--surface-2); }
+.nav a[aria-current="page"] { color: var(--text); background: var(--surface-2); }
+.nav a[aria-current="page"]::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 0.55rem; vertical-align: middle; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+.icon-btn { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--line); color: var(--text); transition: border-color var(--dur-fast), background-color var(--dur-fast); }
+.icon-btn:hover { border-color: var(--accent); background: var(--surface-2); }
+.icon-btn svg { width: 1.15rem; height: 1.15rem; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Theme toggle: show the icon for the mode you would switch TO */
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+.theme-toggle:active svg { transform: rotate(40deg); }
+.theme-toggle svg { transition: transform var(--dur) var(--ease-out); }
+
+.menu-toggle { display: none; }
+.menu-toggle span { position: absolute; left: 50%; top: 50%; width: 1.1rem; height: 2px; margin: -1px 0 0 -0.55rem; border-radius: 2px; background: currentColor; transition: transform var(--dur) var(--ease-out); }
+.menu-toggle span:first-child { transform: translateY(-4px); }
+.menu-toggle span:last-child { transform: translateY(4px); }
+.menu-open .menu-toggle span:first-child { transform: rotate(45deg); }
+.menu-open .menu-toggle span:last-child { transform: rotate(-45deg); }
+
+/* Scroll progress bar */
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: calc(var(--z-header) + 1); background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+@media (max-width: 860px) {
+  .logo-text { display: none; }
+  .logo { font-size: var(--step-1); }
+  .menu-toggle { display: grid; }
+  .nav {
+    position: fixed; inset: 0; z-index: var(--z-menu);
+    display: flex; align-items: center; padding: 6rem var(--gutter) 3rem;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+    opacity: 0; visibility: hidden; transform: translateY(-1.5rem);
+    transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out), visibility 0s 0.5s;
+  }
+  .menu-open .nav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav ul { flex-direction: column; align-items: flex-start; gap: 0.4rem; width: 100%; }
+  .nav li { width: 100%; opacity: 0; transform: translateY(1.2rem); transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out); }
+  .menu-open .nav li { opacity: 1; transform: none; }
+  .menu-open .nav li:nth-child(1) { transition-delay: 0.08s; } .menu-open .nav li:nth-child(2) { transition-delay: 0.13s; }
+  .menu-open .nav li:nth-child(3) { transition-delay: 0.18s; } .menu-open .nav li:nth-child(4) { transition-delay: 0.23s; }
+  .menu-open .nav li:nth-child(5) { transition-delay: 0.28s; }
+  .nav a { padding: 0.5rem 0; font-family: var(--font-display); font-size: var(--step-4); line-height: 1.1; color: var(--text); background: none !important; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .nav a[aria-current="page"] { color: var(--accent-text); }
+  .nav a[aria-current="page"]::before { display: none; }
+  /* header must sit above the open menu so the close button stays reachable */
+  .menu-open .site-header { z-index: calc(var(--z-menu) + 1); }
+  .menu-open .bar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-h1 {
-    font-size: 40px;
-    margin-bottom: 24px;
+/* 5. BUTTONS --------------------------------------------------------------- */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  padding: 0.95rem 1.6rem; border-radius: var(--r-pill);
+  font-size: 0.98rem; font-weight: 600; line-height: 1.2; text-align: center;
+  border: 1px solid transparent; overflow: hidden; isolation: isolate;
+  transition: box-shadow var(--dur) var(--ease-out), border-color var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
 }
+.btn svg { width: 1.05em; height: 1.05em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur) var(--ease-out); }
+.btn:hover svg { transform: translate(3px, -3px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.4) 50%, transparent 80%); transform: translateX(-120%); transition: transform 0.8s var(--ease-out); }
+.btn-primary:hover { box-shadow: var(--shadow-pop); }
+.btn-primary:hover::before { transform: translateX(120%); }
+.btn-ghost { border-color: var(--line-strong); color: var(--text); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--accent); background: var(--surface-2); }
 
-/* Pseudo élément ::after : barre verte sous chaque titre h1 (Cours 5) */
-h1::after {
-    content: "";
-    display: block;
-    width: 70px;
-    height: 5px;
-    margin-top: 12px;
-    background-color: #1f7a4d;
-    border-radius: 3px;
+/* 6. CARDS (glass surface with cursor-following spotlight) ----------------- */
+.card {
+  position: relative; padding: clamp(1.5rem, 3vw, 2.4rem);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card); overflow: hidden; isolation: isolate;
+  transition: border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
 }
-
-h2 {
-    padding-left: 12px;
-    border-left: 6px solid #1f7a4d;
+.card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow-1), transparent 70%);
+  transition: opacity var(--dur) var(--ease-out);
 }
+.card:hover { border-color: var(--line-strong); }
+.card:hover::before { opacity: 1; }
+.card > h2 { margin-bottom: var(--space-5); font-size: var(--step-2); }
 
+/* Inline text link with animated underline */
+.link { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; color: var(--text); }
+.link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: var(--accent); transform-origin: right; transition: transform 0.5s var(--ease-out); }
+.link:hover { color: var(--accent-text); }
+.link:hover::after { transform: scaleX(0.35); transform-origin: left; }
+.link svg { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* 2. EN TÊTE ET MENU (Flexbox, Cours 5) */
-header {
-    display: flex;
-    gap: 16px;
-    padding: 16px 32px;
-    background-color: #0f172a;
-    border-bottom: 4px solid #1f7a4d;
+/* 7. TAGS ------------------------------------------------------------------ */
+.tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.tag {
+  display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.55rem 1.05rem;
+  font-size: 0.95rem; font-weight: 500; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill);
+  transition: transform var(--dur) var(--ease-out), border-color var(--dur-fast), background-color var(--dur-fast);
 }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--glow-1); transition: box-shadow var(--dur) var(--ease-out); }
+.tag:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--surface-2); }
+.tag:hover::before { box-shadow: 0 0 0 5px var(--glow-1); }
+.tag img { width: 1.25rem; height: 1.25rem; padding: 2px; border-radius: 50%; background: #fff; }
+.tag:has(img)::before { display: none; }
 
-/* flex: 1 : le logo prend toute la place libre, le menu est poussé à droite */
-.logo {
-    flex: 1;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 24px;
-    color: #ffffff;
-    text-decoration: none;
-}
+/* 8. SECTION HEADER -------------------------------------------------------- */
+.eyebrow { display: inline-flex; align-items: center; gap: 0.7rem; font-family: var(--font-mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+.eyebrow::before { content: ""; width: 2rem; height: 1px; background: currentColor; }
+.page-head { padding-block: clamp(8rem, 16vw, 11.5rem) clamp(2rem, 5vw, 3.5rem); }
+.page-title { margin-top: var(--space-4); font-size: var(--step-5); line-height: 0.98; max-width: 14ch; }
+.page-title em { color: var(--accent-text); }
+/* Word-by-word masked reveal (words wrapped by motion.js) */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0.06em 0.12em; margin: -0.08em -0.06em -0.12em; }
+.wi { display: inline-block; will-change: transform; }
 
-nav ul {
-    display: flex;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
-}
+/* 9. FOOTER ---------------------------------------------------------------- */
+.site-footer { margin-top: var(--space-9); padding: var(--space-6) 0 var(--space-7); border-top: 1px solid var(--line); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.footer-inner p { font-family: var(--font-display); font-size: var(--step-2); color: var(--text); }
+.footer-line { height: 1px; margin-bottom: var(--space-6); background: linear-gradient(90deg, var(--accent), transparent); transform-origin: left; }
 
-nav a {
-    display: block;
-    padding: 8px 14px;
-    color: #e2e8f0;
-    text-decoration: none;
-    border-radius: 20px;
-}
+/* 10. MOTION HELPERS ------------------------------------------------------- */
+/* Content is ALWAYS visible by default. Only when boot script adds
+   html.motion (JS on + user has not asked for reduced motion) do reveal
+   targets start hidden; motion.js then animates them in. If motion.js
+   fails it removes html.motion, so nothing stays hidden. */
+.motion [data-reveal] { opacity: 0; transform: translateY(28px); }
+.motion [data-reveal="fade"] { transform: none; }
+.motion [data-reveal="scale"] { transform: scale(0.94); }
+.motion [data-reveal="line"] { opacity: 1; transform: scaleX(0); }
+.motion [data-hero] { opacity: 0; transform: translateY(24px); }
+.motion .hero-title .ch { transform: translateY(115%); }
+.motion .wi { transform: translateY(115%); }
+/* Once an element has finished animating, JS adds .is-in and CSS takes over */
+.motion [data-reveal].is-in, .motion [data-hero].is-in { opacity: 1; transform: none; }
+.motion .hero-title.is-in .ch, .motion .page-title.is-in .wi { transform: none; }
+.has-intro, .has-intro body { overflow: hidden; }
 
-/* Pseudo classes :hover et :focus (Cours 5) */
-nav a:hover,
-nav a:focus {
-    color: #ffffff;
-    background-color: #1f7a4d;
-}
+/* Page-transition curtain (injected by transitions.js) */
+.curtain { position: fixed; inset: 0; z-index: var(--z-curtain); background: var(--bg-2); transform: translateY(100%); pointer-events: none; display: grid; place-items: center; }
+.curtain span { font-family: var(--font-display); font-size: var(--step-4); color: var(--accent-text); opacity: 0; }
+.pt-in .curtain { transform: none; }
 
-/* Bouton mode sombre */
-nav button {
-    padding: 8px 14px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    color: #e2e8f0;
-    background-color: #0f172a;
-    border: 1px solid #64748b;
-    border-radius: 30px;
-}
+/* 11. CUSTOM CURSOR (desktop with a mouse only; native cursor stays) ------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: var(--z-cursor); width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; opacity: 0; will-change: transform; transition: opacity 0.3s, width 0.3s var(--ease-out), height 0.3s var(--ease-out), margin 0.3s var(--ease-out), background-color 0.3s; }
+.cursor.is-on { opacity: 0.85; }
+.cursor.is-hover { width: 68px; height: 68px; margin: -34px 0 0 -34px; background: var(--glow-1); }
+.cursor.is-down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 
-nav button:hover {
-    color: #ffffff;
-    background-color: #1f7a4d;
-    border-color: #1f7a4d;
-}
-
-
-/* 3. CONTENU ET CARTES */
-/* Largeur fixe, centrée avec margin auto (Cours 5) */
-main {
-    width: 900px;
-    margin: 0 auto;
-    padding: 32px 16px;
-}
-
-/* Liens dans le texte (classe ajoutée dans le HTML) */
-.lien {
-    color: #0f172a;
-    font-weight: bold;
-}
-
-.lien:hover {
-    color: #1f7a4d;
-}
-
-/* Chaque section est une carte blanche */
-section {
-    padding: 28px;
-    margin-bottom: 24px;
-    background-color: #ffffff;
-    border: 1px solid #d5dce5;
-    border-top: 5px solid #1f7a4d;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px #c9d1dc;
-}
-
-/* La carte entoure la photo flottante : ::after + clear (Cours 5) */
-.avec_photo::after {
-    content: "";
-    display: block;
-    clear: both;
-}
-
-
-/* 4. BANNIÈRE D'ACCUEIL */
-.hero {
-    display: flex;
-    gap: 40px;
-    padding: 48px;
-    margin-bottom: 24px;
-    background-color: #0f172a;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px #c9d1dc;
-}
-
-.hero_text {
-    flex: 1;
-}
-
-.hero h1 {
-    margin-top: 0;
-    font-size: 48px;
-    color: #ffffff;
-}
-
-.hero p {
-    font-size: 20px;
-    color: #e2e8f0;
-}
-
-/* Petit texte au dessus du nom */
-.hero_label {
-    margin: 0;
-    font-weight: bold;
-}
-
-/* Photo ronde de l'accueil : border-radius 50% (Cours 5) */
-.hero_photo {
-    width: 260px;
-    height: 260px;
-    border: 6px solid #ffffff;
-    border-radius: 50%;
-    box-shadow: 10px 10px 0 #1f7a4d;
-}
-
-
-/* 5. BOUTONS */
-.buttons {
-    margin-top: 28px;
-}
-
-/* Style commun à tous les boutons */
-.button,
-.button_outline,
-.button_card,
-form button {
-    display: inline-block;
-    padding: 14px 28px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    font-weight: bold;
-    text-decoration: none;
-    color: #ffffff;
-    border-radius: 30px;
-}
-
-/* Boutons pleins (verts) */
-.button,
-.button_card,
-form button {
-    background-color: #1f7a4d;
-    border: none;
-}
-
-/* Bouton avec contour blanc (fond de la couleur de la bannière) */
-.button_outline {
-    background-color: #0f172a;
-    border: 2px solid #ffffff;
-}
-
-/* Espace entre les boutons */
-.button,
-.button_outline,
-.button_card {
-    margin: 0 10px 10px 0;
-}
-
-.button:hover,
-.button_outline:hover,
-form button:hover {
-    color: #0f172a;
-    background-color: #ffffff;
-}
-
-/* Bouton GitHub de la page Projets */
-.button_card:hover {
-    background-color: #1e3a8a;
-}
-
-
-/* 6. PAGE À PROPOS */
-/* Photo ronde flottante à droite : float (Cours 5) */
-.photo_ronde {
-    float: right;
-    width: 200px;
-    height: 200px;
-    margin: 0 0 16px 24px;
-    border: 4px solid #1f7a4d;
-    border-radius: 50%;
-}
-
-/* Diplômes */
-article {
-    margin: 20px 0;
-    padding-left: 16px;
-    border-left: 5px solid #1f7a4d;
-}
-
-article h3 {
-    margin: 0 0 4px 0;
-}
-
-article p {
-    margin: 4px 0;
-}
-
-
-/* 7. PAGE COMPÉTENCES */
-/* Deux colonnes de même largeur : CSS Grid (Cours 5) */
-.skills_grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-}
-
-.skills_grid section {
-    margin-bottom: 0;
-}
-
-.skills_grid section:hover {
-    box-shadow: 0 8px 16px #c9d1dc;
-}
-
-/* Compétences en pastilles : inline-block (Cours 5) */
-.tags {
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
-}
-
-.tags li {
-    display: inline-block;
-    margin: 0 6px 8px 0;
-    padding: 8px 16px;
-    color: #ffffff;
-    background-color: #1f7a4d;
-    border-radius: 20px;
-}
-
-.tags li:hover {
-    background-color: #1e3a8a;
-}
-
-/* Liste "Compétences clés" : pastilles avec contour.
-   L'identifiant est plus spécifique que la classe, donc il l'emporte (cascade, Cours 4) */
-#competences_cles li {
-    color: #0f172a;
-    background-color: #ffffff;
-    border: 2px solid #1f7a4d;
-}
-
-#competences_cles li:hover {
-    background-color: #1e3a8a;
-}
-
-/* Liste "Langues" : pastilles bleues */
-#langues li {
-    background-color: #1e3a8a;
-}
-
-/* Logos Python et Photoshop dans les pastilles */
-.tags img {
-    display: inline-block;
-    width: 22px;
-    height: 22px;
-    margin: 0 6px 0 0;
-    padding: 2px;
-    background-color: #ffffff;
-    border-radius: 50%;
-}
-
-
-/* 8. PAGE PROJETS */
-.project_image {
-    display: block;
-    width: 100%;
-    margin: 0 0 16px 0;
-    border: 1px solid #d5dce5;
-    border-radius: 8px;
-}
-
-
-/* 9. FORMULAIRE (CSS Grid, Cours 5) */
-/* Deux colonnes : 160px pour le label, le reste pour le champ */
-form p {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 12px;
-    margin: 0 0 16px 0;
-}
-
-input,
-textarea {
-    width: 95%;
-    padding: 10px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    color: #334155;
-    background-color: #ffffff;
-    border: 1px solid #d5dce5;
-    border-radius: 8px;
-}
-
-/* Champ actif : bordure verte (:focus, Cours 5) */
-input:focus,
-textarea:focus {
-    border: 2px solid #1f7a4d;
-}
-
-/* Message écrit par le JavaScript (sélecteur d'identifiant, Cours 4) */
-#form_status {
-    font-weight: bold;
-}
-
-
-/* 10. PIED DE PAGE */
-footer {
-    margin-top: 40px;
-    padding: 24px;
-    text-align: center;
-    color: #cbd5e1;
-    background-color: #0f172a;
-    border-top: 4px solid #1f7a4d;
-}
-
-footer p {
-    margin: 0;
-}
-
-
-/* 11. IMAGE DE FOND DE L'ACCUEIL : background-image (Cours 4) */
-.home {
-    background-image: url("../images/backgroundimaged.png");
-    background-color: #0f172a;
+/* 12. REDUCED MOTION ------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .cursor { display: none; }
 }

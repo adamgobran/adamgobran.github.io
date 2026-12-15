@@ -1,56 +1,44 @@
-// Mode sombre
+/* theme.js - dark / light theme toggle.
+   The first choice is made by the tiny inline script in each page's <head>
+   (saved choice, else the system setting, else dark) so there is no flash.
+   This file only wires the button and saves the choice. */
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme_button");
+  if (!button) return;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var COLORS = { dark: "#070b14", light: "#f5f6f2" };
 
-// Sélection des éléments par leur identifiant (getElementById)
-const bouton = document.getElementById("theme_button");
-const page = document.getElementById("page");
+  // The label names the mode you will switch TO (same logic as the old site).
+  function render(theme) {
+    var next = theme === "dark" ? "Mode clair" : "Mode sombre";
+    button.setAttribute("aria-label", next);
+    button.setAttribute("title", next);
+    if (meta) meta.setAttribute("content", COLORS[theme]);
+  }
 
-// Sélection de plusieurs éléments à la fois : ces méthodes renvoient une collection
-const sections = document.getElementsByTagName("section");
-const titresPage = document.getElementsByClassName("titre_page");
-const titres2 = document.getElementsByTagName("h2");
-const titres3 = document.getElementsByTagName("h3");
-const liens = document.getElementsByClassName("lien");
-
-// Fonction avec paramètres : elle applique les couleurs reçues à toute la page
-function appliquerCouleurs(fond, texte, carte, ombre, titre) {
-    // Propriété style : les noms CSS avec tiret s'écrivent en camelCase
-    page.style.backgroundColor = fond;
-    page.style.color = texte;
-
-    // Boucle for : on parcourt la collection comme un tableau, avec un indice i
-    for (let i = 0; i < sections.length; i++) {
-        sections[i].style.backgroundColor = carte;
-        sections[i].style.boxShadow = ombre;
+  function setTheme(theme, save) {
+    root.setAttribute("data-theme", theme);
+    render(theme);
+    if (save) {
+      try { localStorage.setItem("theme", theme); } catch (e) { /* private mode: ignore */ }
     }
+  }
 
-    for (let i = 0; i < titresPage.length; i++) {
-        titresPage[i].style.color = titre;
-    }
+  render(root.getAttribute("data-theme") || "dark");
 
-    for (let i = 0; i < titres2.length; i++) {
-        titres2[i].style.color = titre;
-    }
+  button.addEventListener("click", function () {
+    root.classList.add("theme-anim");
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    window.setTimeout(function () { root.classList.remove("theme-anim"); }, 600);
+  });
 
-    for (let i = 0; i < titres3.length; i++) {
-        titres3[i].style.color = titre;
-    }
-
-    for (let i = 0; i < liens.length; i++) {
-        liens[i].style.color = titre;
-    }
-}
-
-// Fonction exécutée à chaque clic sur le bouton
-function changerTheme() {
-    // Le texte du bouton indique le mode actuel
-    if (bouton.textContent === "Mode sombre") {
-        appliquerCouleurs("#0b1120", "#cbd5e1", "#152033", "0 4px 10px #05080f", "#f8fafc");
-        bouton.textContent = "Mode clair";
-    } else {
-        appliquerCouleurs("#e9edf2", "#334155", "#ffffff", "0 4px 10px #c9d1dc", "#0f172a");
-        bouton.textContent = "Mode sombre";
-    }
-}
-
-// Événement click : le nom de la fonction est écrit sans parenthèses
-bouton.addEventListener("click", changerTheme);
+  // Follow the system setting live, but only while the visitor has not chosen.
+  var mq = window.matchMedia("(prefers-color-scheme: light)");
+  var onSystem = function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (err) { /* ignore */ }
+    if (!saved) setTheme(e.matches ? "light" : "dark", false);
+  };
+  if (mq.addEventListener) mq.addEventListener("change", onSystem);
+})();
