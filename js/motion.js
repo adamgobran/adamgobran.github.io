@@ -118,6 +118,7 @@
     if (pageTitles.length) gsap.set(document.querySelectorAll(".page-title .wi"), { y: "115%" });
     if (document.querySelector("[data-hero]")) gsap.set("[data-hero]", { opacity: 0, y: 24 });
     if (document.querySelector("[data-hero='scale']")) gsap.set("[data-hero='scale']", { y: 0, scale: 0.88 });
+    gsap.set("[data-hero='text']", { opacity: 1 });
 
     /* ---- Intro (home, first visit of the session, skippable) -------------- */
     var intro = document.querySelector(".intro");
@@ -127,14 +128,14 @@
         if (done) return; done = true;
         tl.kill();
         gsap.to(intro, {
-          yPercent: -100, duration: 0.7, ease: "power4.inOut",
+          yPercent: -100, duration: 0.55, ease: "power4.inOut",
           onComplete: function () { intro.remove(); root.classList.remove("has-intro"); }
         });
         enter(0.25);
       };
       var tl = gsap.timeline({ onComplete: finish });
-      tl.from(".intro-mark", { yPercent: 40, opacity: 0, duration: 0.55, ease: "expo.out" })
-        .to(".intro-bar i", { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, 0.1);
+      tl.from(".intro-mark", { yPercent: 40, opacity: 0, duration: 0.45, ease: "expo.out" })
+        .to(".intro-bar i", { scaleX: 1, duration: 0.55, ease: "power2.inOut" }, 0.1);
       intro.addEventListener("click", finish);
       document.addEventListener("keydown", finish, { once: true });
       var skip = intro.querySelector(".intro-skip");

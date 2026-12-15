@@ -90,7 +90,7 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
   -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
   box-shadow: var(--shadow-card);
 }
-.logo { display: inline-flex; align-items: center; gap: 0.7rem; margin-right: auto; font-family: var(--font-display); font-size: var(--step-1); letter-spacing: 0.005em; white-space: nowrap; }
+.logo { position: relative; display: inline-flex; align-items: center; gap: 0.7rem; margin-right: auto; font-family: var(--font-display); font-size: var(--step-1); letter-spacing: 0.005em; white-space: nowrap; }
 .logo-mark { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0; }
 
 .nav ul { display: flex; align-items: center; gap: 0.15rem; }
@@ -124,7 +124,7 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: calc(var(--z-header) + 1); background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 
 @media (max-width: 860px) {
-  .logo-text { display: none; }
+  .logo-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .logo { font-size: var(--step-1); }
   .menu-toggle { display: grid; }
   .nav {
@@ -145,6 +145,7 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
   .nav a { padding: 0.5rem 0; font-family: var(--font-display); font-size: var(--step-4); line-height: 1.1; color: var(--text); background: none !important; border-radius: 0; border-bottom: 1px solid var(--line); }
   .nav a[aria-current="page"] { color: var(--accent-text); }
   .nav a[aria-current="page"]::before { display: none; }
+  .menu-open .logo, .menu-open .icon-btn { z-index: calc(var(--z-menu) + 2); }
   /* header must sit above the open menu so the close button stays reachable */
   .menu-open .site-header { z-index: calc(var(--z-menu) + 1); }
   .menu-open .bar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -230,6 +231,8 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
 .motion [data-reveal="scale"] { transform: scale(0.94); }
 .motion [data-reveal="line"] { opacity: 1; transform: scaleX(0); }
 .motion [data-hero] { opacity: 0; transform: translateY(24px); }
+/* Hero paragraphs stay visible (only slide) so the page paints its main text immediately */
+.motion [data-hero="text"] { opacity: 1; }
 .motion .hero-title .ch { transform: translateY(115%); }
 .motion .wi { transform: translateY(115%); }
 /* Once an element has finished animating, JS adds .is-in and CSS takes over */
