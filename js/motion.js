@@ -118,7 +118,7 @@
     if (pageTitles.length) gsap.set(document.querySelectorAll(".page-title .wi"), { y: "115%" });
     if (document.querySelector("[data-hero]")) gsap.set("[data-hero]", { opacity: 0, y: 24 });
     if (document.querySelector("[data-hero='scale']")) gsap.set("[data-hero='scale']", { y: 0, scale: 0.88 });
-    gsap.set("[data-hero='text']", { opacity: 1 });
+    if (document.querySelector("[data-hero='text']")) gsap.set("[data-hero='text']", { opacity: 1 });
 
     /* ---- Intro (home, first visit of the session, skippable) -------------- */
     var intro = document.querySelector(".intro");

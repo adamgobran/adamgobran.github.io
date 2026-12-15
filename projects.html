@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Adam Gobran Gorgy</title>
-  <meta name="description" content="Projects by Adam Gobran Gorgy: an AI business and finance analyst (Python, SQL, LLM) and a student mini bank in Java.">
+  <meta name="description" content="Selected projects by Adam Gobran Gorgy: an AI business and finance analyst, a Java student budget application and this portfolio.">
   <meta name="theme-color" content="#070b14">
   <link rel="canonical" href="https://adamgobran.github.io/projects.html">
 
@@ -13,15 +13,15 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Adam Gobran Gorgy">
   <meta property="og:title" content="Projects | Adam Gobran Gorgy">
-  <meta property="og:description" content="Projects by Adam Gobran Gorgy: an AI business and finance analyst (Python, SQL, LLM) and a student mini bank in Java.">
+  <meta property="og:description" content="Selected projects by Adam Gobran Gorgy: an AI business and finance analyst, a Java student budget application and this portfolio.">
   <meta property="og:url" content="https://adamgobran.github.io/projects.html">
   <meta property="og:image" content="https://adamgobran.github.io/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Adam Gobran Gorgy's portfolio">
+  <meta property="og:image:alt" content="Adam Gobran Gorgy, Business Analytics, AI &amp; Strategy">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects | Adam Gobran Gorgy">
-  <meta name="twitter:description" content="Projects by Adam Gobran Gorgy: an AI business and finance analyst (Python, SQL, LLM) and a student mini bank in Java.">
+  <meta name="twitter:description" content="Selected projects by Adam Gobran Gorgy: an AI business and finance analyst, a Java student budget application and this portfolio.">
   <meta name="twitter:image" content="https://adamgobran.github.io/images/og-image.png">
 
   <!-- Icons -->
@@ -64,8 +64,9 @@ setTimeout(function(){if(!window.__motionReady)r.className=r.className.replace(/
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="skills.html">Skills</a></li>
+          <li><a href="experience.html">Experience</a></li>
           <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="skills.html">Skills</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -82,12 +83,11 @@ setTimeout(function(){if(!window.__motionReady)r.className=r.className.replace(/
 
     <div class="container projects">
       <section class="card intro-card" data-reveal>
-        <p>Here are the projects I have completed so far. You can view them on my GitHub.</p>
+        <p>Selected projects. Code available on GitHub.</p>
         <a href="https://github.com/adamgobran" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View my GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
       </section>
 
-      <!-- Projet 1 -->
-      <section class="card project" data-reveal>
+      <section class="card project" id="ai-analyst" data-reveal>
         <div class="project-media">
           <picture>
             <source type="image/avif" srcset="images/projet-analyste-ia-640.avif 640w, images/projet-analyste-ia-1200.avif 1200w" sizes="(min-width: 980px) 700px, 92vw">
@@ -97,26 +97,53 @@ setTimeout(function(){if(!window.__motionReady)r.className=r.className.replace(/
         </div>
         <div class="project-body">
           <h2>AI business and finance analyst</h2>
-          <p>A data analysis and financial research application where every figure is calculated in SQL and traceable, and where the AI only explains verified results.</p>
-          <div class="tech"><span>Technologies:</span><ul class="tags"><li class="tag">Python</li><li class="tag">SQL</li><li class="tag">LLM</li></ul></div>
-          <p><a href="https://ai-business-finance-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="link">Here is the website you can use <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
+          <div class="pfield"><h3>Problem</h3><p>Business data sits in spreadsheets, and asking an LLM directly gives fluent answers with numbers that cannot be trusted.</p></div>
+          <div class="pfield"><h3>What I built</h3><p>A web application where you upload a CSV or Excel file and get cleaned data, verified KPIs, trends, anomalies, forecasts and plain-English answers. Python and SQL compute every number. The LLM only turns a question into one validated SQL query and explains the verified result, and a check in code rejects any explanation containing a number that is not in the result. A second mode reads annual financials of US public companies from SEC EDGAR filings.</p><p>Question accuracy was measured once, on 36 questions about synthetic sample datasets: 34 were correct. One run on synthetic data is not proof of accuracy on other data.</p></div>
+          <div class="tech"><span>Technologies:</span><ul class="tags"><li class="tag">Python</li><li class="tag">SQL</li><li class="tag">DuckDB</li><li class="tag">Streamlit</li><li class="tag">LLM</li></ul></div>
+          <p class="project-links"><a href="https://ai-business-finance-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="link">Live demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/adamgobran/ai_business_finance_analyst" target="_blank" rel="noopener noreferrer" class="link">View code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
       </section>
 
-      <!-- Projet 2 -->
-      <section class="card project" data-reveal>
+      <section class="card project" id="mini-bank" data-reveal>
         <div class="project-media">
           <picture>
             <source type="image/avif" srcset="images/projet-mini-banque-640.avif 640w, images/projet-mini-banque-1200.avif 1200w" sizes="(min-width: 980px) 700px, 92vw">
             <source type="image/webp" srcset="images/projet-mini-banque-640.webp 640w, images/projet-mini-banque-1200.webp 1200w" sizes="(min-width: 980px) 700px, 92vw">
-            <img src="images/projet-mini-banque-1200.jpg" srcset="images/projet-mini-banque-640.jpg 640w, images/projet-mini-banque-1200.jpg 1200w" sizes="(min-width: 980px) 700px, 92vw" alt="Screenshot of the student mini bank" width="1200" height="525" loading="lazy" decoding="async">
+            <img src="images/projet-mini-banque-1200.jpg" srcset="images/projet-mini-banque-640.jpg 640w, images/projet-mini-banque-1200.jpg 1200w" sizes="(min-width: 980px) 700px, 92vw" alt="Screenshot of the MaBanque Étudiante console application" width="1200" height="525" loading="lazy" decoding="async">
           </picture>
         </div>
         <div class="project-body">
-          <h2>Student mini bank</h2>
-          <p>Our project “MaBanque Étudiante” was built for the second-year Object-Oriented Programming course of the MIASHS Bachelor's degree. It is an application written entirely in Java that runs in the console.</p>
+          <h2>Student mini bank (MaBanque Étudiante)</h2>
+          <div class="pfield"><h3>Problem</h3><p>Helping a student manage a budget: one account to live on, savings pots for projects, and safeguards before the account goes into the red.</p></div>
+          <div class="pfield"><h3>What I built</h3><p>A Java console application, built as a group project of 3 students for the Object-Oriented Programming course (MIASHS, December 2026). Main features:</p>
+          <ul class="bullets">
+            <li>Current account with an authorised overdraft</li>
+            <li>Savings pots with goals and a progress bar</li>
+            <li>Low balance and overdraft alerts</li>
+            <li>Payments refused before they exceed the overdraft</li>
+            <li>Transaction history</li>
+            <li>Protected input</li>
+          </ul>
+          <p>Object-oriented concepts used: abstract classes, inheritance, polymorphism and encapsulation.</p></div>
           <div class="tech"><span>Technology:</span><ul class="tags"><li class="tag">Java</li></ul></div>
-          <p><a href="https://github.com/adamgobran/MaBanque-Etudiante" target="_blank" rel="noopener noreferrer" class="link">View the code on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
+          <p class="project-links"><a href="https://github.com/adamgobran/MaBanque-Etudiante" target="_blank" rel="noopener noreferrer" class="link">View code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </section>
+
+      <section class="card project" id="portfolio" data-reveal>
+        <div class="project-media">
+          <picture>
+            <source type="image/avif" srcset="images/projet-portfolio-640.avif 640w, images/projet-portfolio-1200.avif 1200w" sizes="(min-width: 980px) 700px, 92vw">
+            <source type="image/webp" srcset="images/projet-portfolio-640.webp 640w, images/projet-portfolio-1200.webp 1200w" sizes="(min-width: 980px) 700px, 92vw">
+            <img src="images/projet-portfolio-1200.jpg" srcset="images/projet-portfolio-640.jpg 640w, images/projet-portfolio-1200.jpg 1200w" sizes="(min-width: 980px) 700px, 92vw" alt="Screenshot of this portfolio's home page" width="1200" height="675" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="project-body">
+          <h2>This portfolio</h2>
+          <div class="pfield"><h3>Problem</h3><p>A fast, accessible and professional home for my profile, experience, projects and contact details.</p></div>
+          <div class="pfield"><h3>What I built</h3><p>Originally hand-coded in HTML, CSS and JavaScript for a university web development course, then redesigned with AI-assisted development: animations with GSAP and Lenis, plus accessibility and performance work.</p></div>
+          <div class="tech"><span>Technologies:</span><ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">GSAP</li><li class="tag">Lenis</li></ul></div>
+          <p class="project-links"><a href="https://github.com/adamgobran/adamgobran.github.io" target="_blank" rel="noopener noreferrer" class="link">View code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
       </section>
     </div>
@@ -126,7 +153,15 @@ setTimeout(function(){if(!window.__motionReady)r.className=r.className.replace(/
     <div class="container">
       <div class="footer-line" data-reveal="line"></div>
       <div class="footer-inner">
-        <p>Adam Gobran Gorgy's portfolio</p>
+        <div class="footer-id">
+          <p class="footer-name">Adam Gobran Gorgy</p>
+          <p class="footer-copy">© 2026 Adam Gobran Gorgy</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="mailto:adamhanygobran@gmail.com">adamhanygobran@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/adam-gobran-b7090a3a4" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/adamgobran" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
         <button class="icon-btn" id="back_top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
       </div>
     </div>
