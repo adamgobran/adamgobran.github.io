@@ -1,73 +1,127 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <title>Compétences | Adam Gobran Gorgy</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body id="page">
-    <header>
-        <a href="index.html" class="logo">Adam Gobran Gorgy</a>
-        <nav>
-            <ul>
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="about.html">À propos</a></li>
-                <li><a href="skills.html">Compétences</a></li>
-                <li><a href="projects.html">Projets</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><button id="theme_button">Mode sombre</button></li>
-            </ul>
-        </nav>
-    </header>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compétences | Adam Gobran Gorgy</title>
+  <meta name="description" content="Compétences techniques, compétences clés et langues d'Adam Gobran Gorgy : Python, SQL, Excel, analyse de données et analyse business.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="canonical" href="https://adamgobran.github.io/skills.html">
 
-    <main>
-        <h1 class="titre_page">Compétences</h1>
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Adam Gobran Gorgy">
+  <meta property="og:title" content="Compétences | Adam Gobran Gorgy">
+  <meta property="og:description" content="Compétences techniques, compétences clés et langues d'Adam Gobran Gorgy : Python, SQL, Excel, analyse de données et analyse business.">
+  <meta property="og:url" content="https://adamgobran.github.io/skills.html">
+  <meta property="og:image" content="https://adamgobran.github.io/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portfolio de Adam Gobran Gorgy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compétences | Adam Gobran Gorgy">
+  <meta name="twitter:description" content="Compétences techniques, compétences clés et langues d'Adam Gobran Gorgy : Python, SQL, Excel, analyse de données et analyse business.">
+  <meta name="twitter:image" content="https://adamgobran.github.io/images/og-image.png">
 
-        <section>
-            <h2>Compétences techniques</h2>
-            <ul class="tags">
-                <li><img src="images/python.svg" alt=""> Python</li>
-                <li>SQL</li>
-                <li>Excel</li>
-                <li>Analyse de données</li>
-                <li>Analyse financière</li>
-                <li>Étude de marché</li>
-                <li>Marketing digital</li>
-                <li><img src="images/photoshop.svg" alt=""> Photoshop</li>
-            </ul>
+  <!-- Icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Fonts (self-hosted) -->
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Styles: tokens = design system, style = shared components, pages = per-page layouts -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+/* boot: keep identical on every page. Theme = saved choice, else system, else dark. */
+(function(d){var r=d.documentElement,t,m=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+r.setAttribute('data-theme',t);r.className+=' js';
+if(!m){r.className+=' motion';try{
+if(sessionStorage.getItem('pt')){sessionStorage.removeItem('pt');r.className+=' pt-in'}
+else if(r.hasAttribute('data-home')&&!sessionStorage.getItem('intro')){sessionStorage.setItem('intro','1');r.className+=' has-intro'}
+}catch(e){}
+setTimeout(function(){if(!window.__motionReady)r.className=r.className.replace(/\s?(motion|has-intro|pt-in)/g,'')},5000)}
+})(document);
+</script>
+</head><body>
+  <div class="curtain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+  <div class="ambient" aria-hidden="true"><i></i><i></i></div>
+
+  <header class="site-header">
+    <div class="bar">
+      <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true">AG</span><span class="logo-text">Adam Gobran Gorgy</span></a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="skills.html" aria-current="page">Compétences</a></li>
+          <li><a href="projects.html">Projets</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn theme-toggle" id="theme_button" type="button" aria-label="Mode clair" title="Mode clair"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container page-head">
+      <p class="eyebrow" data-hero aria-hidden="true">03 · Compétences</p>
+      <h1 class="page-title">Compétences</h1>
+    </div>
+
+    <div class="container skills-stack">
+      <section class="card" data-reveal>
+        <h2>Compétences techniques</h2>
+        <ul class="tags">
+          <li class="tag"><img src="images/python.svg" alt="" width="20" height="20">Python</li><li class="tag">SQL</li><li class="tag">Excel</li><li class="tag">Analyse de données</li><li class="tag">Analyse financière</li><li class="tag">Étude de marché</li><li class="tag">Marketing digital</li><li class="tag"><img src="images/photoshop.svg" alt="" width="20" height="20">Photoshop</li>
+        </ul>
+      </section>
+
+      <div class="skills-grid">
+        <section class="card" data-reveal>
+          <h2>Compétences clés</h2>
+          <ul class="tags" id="competences_cles">
+            <li class="tag">Analyse business</li><li class="tag">Résolution de problèmes</li><li class="tag">Analyse stratégique</li><li class="tag">Coordination de projets</li><li class="tag">Communication</li><li class="tag">Leadership</li>
+          </ul>
         </section>
+        <section class="card" data-reveal>
+          <h2>Langues</h2>
+          <ul class="tags" id="langues">
+            <li class="tag">Arabe (langue maternelle)</li><li class="tag">Français (courant)</li><li class="tag">Anglais (courant)</li><li class="tag">Espagnol (débutant)</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
 
-        <!-- Deux cartes côte à côte (CSS Grid, Cours 5) -->
-        <div class="skills_grid">
-            <section>
-                <h2>Compétences clés</h2>
-                <!-- Une classe pour le style commun, un id pour le style propre à cette liste -->
-                <ul class="tags" id="competences_cles">
-                    <li>Analyse business</li>
-                    <li>Résolution de problèmes</li>
-                    <li>Analyse stratégique</li>
-                    <li>Coordination de projets</li>
-                    <li>Communication</li>
-                    <li>Leadership</li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>Langues</h2>
-                <ul class="tags" id="langues">
-                    <li>Arabe (langue maternelle)</li>
-                    <li>Français (courant)</li>
-                    <li>Anglais (courant)</li>
-                    <li>Espagnol (débutant)</li>
-                </ul>
-            </section>
-        </div>
-    </main>
-
-    <footer>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-line" data-reveal="line"></div>
+      <div class="footer-inner">
         <p>Portfolio de Adam Gobran Gorgy</p>
-    </footer>
+        <button class="icon-btn" id="back_top" type="button" aria-label="Haut de page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
+      </div>
+    </div>
+  </footer>
 
-    <script src="js/theme.js"></script>
+  <!-- Libraries are stored locally in /vendor (no CDN). All scripts are deferred and non-essential. -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/transitions.js" defer></script>
+  <script src="js/motion.js" defer></script>
 </body>
 </html>
