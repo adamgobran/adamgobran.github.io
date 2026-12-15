@@ -170,22 +170,8 @@
       gsap.to(line, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".timeline", start: "top 65%", end: "bottom 70%", scrub: true } });
     }
 
-    /* ---- Desktop only: custom cursor ring + magnetic buttons ------------- */
+    /* ---- Desktop only: magnetic buttons ------------- */
     if (finePointer) {
-      var ring = document.createElement("div");
-      ring.className = "cursor"; ring.setAttribute("aria-hidden", "true");
-      document.body.appendChild(ring);
-      var qx = gsap.quickTo(ring, "x", { duration: 0.35, ease: "power3" });
-      var qy = gsap.quickTo(ring, "y", { duration: 0.35, ease: "power3" });
-      window.addEventListener("pointermove", function (e) {
-        if (e.pointerType !== "mouse") return;
-        ring.classList.add("is-on"); qx(e.clientX); qy(e.clientY);
-        ring.classList.toggle("is-hover", !!e.target.closest("a, button, input, textarea, .card"));
-      }, { passive: true });
-      document.documentElement.addEventListener("mouseleave", function () { ring.classList.remove("is-on"); });
-      window.addEventListener("pointerdown", function () { ring.classList.add("is-down"); });
-      window.addEventListener("pointerup", function () { ring.classList.remove("is-down"); });
-
       document.querySelectorAll(".btn, .icon-btn").forEach(function (el) {
         var mx = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" });
         var my = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" });

@@ -10,15 +10,15 @@
 
   var rules = {
     nom: {
-      message: "Veuillez entrer votre nom.",
+      message: "Please enter your name.",
       ok: function (v) { return v.trim() !== ""; }
     },
     email: {
-      message: "Veuillez entrer une adresse email valide.",
+      message: "Please enter a valid email address.",
       ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
     },
     message: {
-      message: "Votre message doit contenir au moins 10 caractères.",
+      message: "Your message must contain at least 10 characters.",
       ok: function (v) { return v.trim().length >= 10; }
     }
   };
@@ -54,6 +54,6 @@
       firstInvalid.focus();
       return;
     }
-    status.textContent = "Formulaire valide. Démonstration : aucun message n'est envoyé. Pour me contacter, utilisez l'adresse email ci dessus.";
+    status.textContent = "Form is valid. Demo only: no message is sent. To contact me, please use the email address above.";
   });
 })();

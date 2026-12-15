@@ -13,7 +13,7 @@
     if (!toggle) return;
     root.classList.toggle("menu-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     if (window.__lenis) { open ? window.__lenis.stop() : window.__lenis.start(); }
     document.body.style.overflow = open ? "hidden" : "";
     if (open && nav) {

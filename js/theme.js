@@ -11,7 +11,7 @@
 
   // The label names the mode you will switch TO (same logic as the old site).
   function render(theme) {
-    var next = theme === "dark" ? "Mode clair" : "Mode sombre";
+    var next = theme === "dark" ? "Light mode" : "Dark mode";
     button.setAttribute("aria-label", next);
     button.setAttribute("title", next);
     if (meta) meta.setAttribute("content", COLORS[theme]);
